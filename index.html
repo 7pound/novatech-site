@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTech - 智能科技，点亮生活</title>
+<style>
+/* ========== CSS Reset & Variables ========== */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --accent: #f59e0b;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --bg: #ffffff;
+  --bg-gray: #f8fafc;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+/* ========== Navbar ========== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 0;
+  transition: all var(--transition);
+  background: transparent;
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  padding: 10px 0;
+}
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem;
+  transition: color var(--transition); position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--primary); transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover::after { width: 100%; }
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: var(--transition); }
+
+/* ========== Hero ========== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #eff6ff 0%, #f0f9ff 40%, #f5f3ff 100%);
+}
+.hero::before {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+  top: -200px; right: -200px; border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
+  bottom: -100px; left: -100px; border-radius: 50%;
+}
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+.hero-badge {
+  display: inline-block; padding: 6px 20px; border-radius: 50px;
+  background: var(--primary-light); color: var(--primary);
+  font-weight: 600; font-size: 0.875rem; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; line-height: 1.15;
+  margin-bottom: 20px; letter-spacing: -1px;
+}
+.hero h1 span { background: linear-gradient(135deg, var(--primary), #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p {
+  font-size: 1.2rem; color: var(--text-light); margin-bottom: 36px;
+  max-width: 540px; margin-left: auto; margin-right: auto;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px;
+  border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none;
+  transition: all var(--transition); cursor: pointer; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: #fff; box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+.btn-outline {
+  background: transparent; color: var(--primary);
+  border: 2px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+/* ========== Section Common ========== */
+.section { padding: 100px 0; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag {
+  display: inline-block; padding: 6px 16px; border-radius: 50px;
+  background: var(--primary-light); color: var(--primary);
+  font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.section-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+.section-header p { color: var(--text-light); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+/* ========== Products ========== */
+.products { background: var(--bg-gray); }
+.product-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+.product-card {
+  background: var(--bg); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: all var(--transition);
+  border: 1px solid var(--border);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.product-image {
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative; overflow: hidden;
+}
+.product-image.img-1 { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+.product-image.img-2 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.product-image.img-3 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.product-image.img-4 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.product-badge {
+  position: absolute; top: 12px; right: 12px; padding: 4px 12px;
+  border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+}
+.product-badge.hot { background: #fef2f2; color: #ef4444; }
+.product-badge.new { background: #ecfdf5; color: #10b981; }
+.product-info { padding: 20px 24px 24px; }
+.product-info h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.product-info p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 16px; }
+.product-price { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.product-price .original { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; margin-left: 8px; font-weight: 400; }
+
+/* ========== Features ========== */
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+.feature-card {
+  text-align: center; padding: 40px 28px; border-radius: var(--radius);
+  background: var(--bg); border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.feature-card:hover {
+  border-color: var(--primary); box-shadow: var(--shadow-md);
+}
+.feature-icon {
+  width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 2rem;
+}
+.feature-icon.fi-1 { background: #e0f2fe; }
+.feature-icon.fi-2 { background: #fce7f3; }
+.feature-icon.fi-3 { background: #d1fae5; }
+.feature-icon.fi-4 { background: #fef3c7; }
+.feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.feature-card p { color: var(--text-light); font-size: 0.9rem; }
+
+/* ========== Contact ========== */
+.contact { background: var(--bg-gray); }
+.contact-wrapper {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  max-width: 960px; margin: 0 auto;
+}
+.contact-info h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+.contact-info > p { color: var(--text-light); margin-bottom: 32px; }
+.contact-methods { display: flex; flex-direction: column; gap: 20px; }
+.contact-item {
+  display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+  border-radius: var(--radius); background: var(--bg); border: 1px solid var(--border);
+  transition: all var(--transition); text-decoration: none; color: inherit;
+}
+.contact-item:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+.contact-item-icon {
+  width: 44px; height: 44px; border-radius: 12px; display: flex;
+  align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+}
+.contact-item-icon.wechat { background: #dcfce7; }
+.contact-item-icon.whatsapp { background: #dbeafe; }
+.contact-item-icon.email { background: #fce7f3; }
+.contact-item-icon.phone { background: #fef3c7; }
+.contact-item-text strong { display: block; font-size: 0.95rem; }
+.contact-item-text span { font-size: 0.8rem; color: var(--text-light); }
+
+.qr-section {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg); border-radius: var(--radius); border: 2px dashed var(--border);
+  padding: 48px 32px; text-align: center;
+}
+.qr-placeholder {
+  width: 180px; height: 180px; background: var(--bg-gray);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; margin-bottom: 20px; border: 1px solid var(--border);
+}
+.qr-section p { font-weight: 600; margin-bottom: 4px; }
+.qr-section span { font-size: 0.85rem; color: var(--text-light); }
+
+/* ========== CTA Banner ========== */
+.cta-banner {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  text-align: center; padding: 72px 24px; color: #fff;
+}
+.cta-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+.cta-banner p { opacity: 0.9; margin-bottom: 32px; font-size: 1.05rem; }
+.cta-banner .btn {
+  background: #fff; color: var(--primary); border: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.cta-banner .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+/* ========== Footer ========== */
+.footer { background: #0f172a; color: #94a3b8; padding: 48px 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand h3 { color: #fff; font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+.footer-brand p { font-size: 0.9rem; line-height: 1.7; }
+.footer-links h4 { color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 16px; }
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color var(--transition); }
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+  text-align: center; font-size: 0.85rem;
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
+    flex-direction: column; padding: 20px 24px; gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.active { display: flex; }
+  .menu-toggle { display: block; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .section { padding: 64px 0; }
+  .hero { min-height: 90vh; }
+}
+
+/* ========== Animations ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate { animation: fadeUp 0.6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo">NovaTech</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#products">产品</a></li>
+      <li><a href="#features">优势</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-content animate">
+    <div class="hero-badge">2025 新品首发</div>
+    <h1>智能科技 <span>点亮</span> 每一刻生活</h1>
+    <p>NovaTech 致力于打造兼具美学与实用性的智能科技产品，让前沿技术融入日常，让生活更简单、更美好。</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn btn-primary">浏览产品</a>
+      <a href="#contact" class="btn btn-outline">联系咨询</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section class="section products" id="products">
+  <div class="container">
+    <div class="section-header animate">
+      <div class="section-tag">Our Products</div>
+      <h2>热销产品</h2>
+      <p>精选多款智能好物，涵盖生活、办公、出行等多个场景，总有一款适合你。</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card animate">
+        <div class="product-image img-1"><span>⌚</span><span class="product-badge hot">热销</span></div>
+        <div class="product-info">
+          <h3>NovaWatch S1</h3>
+          <p>全天候健康监测智能手表，支持血氧/心率/睡眠追踪，续航 14 天。</p>
+          <div class="product-price">¥1,299 <span class="original">¥1,599</span></div>
+        </div>
+      </div>
+      <div class="product-card animate">
+        <div class="product-image img-2"><span>🎧</span><span class="product-badge new">新品</span></div>
+        <div class="product-info">
+          <h3>NovaBuds Pro</h3>
+          <p>主动降噪真无线耳机，Hi-Res 认证音质，36 小时综合续航。</p>
+          <div class="product-price">¥799 <span class="original">¥999</span></div>
+        </div>
+      </div>
+      <div class="product-card animate">
+        <div class="product-image img-3"><span>💡</span></div>
+        <div class="product-info">
+          <h3>NovaLight A1</h3>
+          <p>AI 智能台灯，自适应色温亮度调节，无蓝光护眼，App 远程控制。</p>
+          <div class="product-price">¥459 <span class="original">¥599</span></div>
+        </div>
+      </div>
+      <div class="product-card animate">
+        <div class="product-image img-4"><span>🔌</span><span class="product-badge hot">热销</span></div>
+        <div class="product-info">
+          <h3>NovaCharge 65W</h3>
+          <p>GaN 氮化镓多口快充头，双 C 口 + 单 A 口，出差一个就够。</p>
+          <div class="product-price">¥189 <span class="original">¥259</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header animate">
+      <div class="section-tag">Why Us</div>
+      <h2>为什么选择 NovaTech</h2>
+      <p>我们不只是做产品，更是在为用户打造极致体验。四大核心优势，值得信赖。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate">
+        <div class="feature-icon fi-1">⚡</div>
+        <h3>极致性能</h3>
+        <p>自研芯片与算法优化，响应速度提升 200%，功耗降低 40%。</p>
+      </div>
+      <div class="feature-card animate">
+        <div class="feature-icon fi-2">🎨</div>
+        <h3>精湛设计</h3>
+        <p>包揽红点、iF 等多项国际设计大奖，每一处细节都经得起推敲。</p>
+      </div>
+      <div class="feature-card animate">
+        <div class="feature-icon fi-3">🛡️</div>
+        <h3>品质保障</h3>
+        <p>全系产品 18 个月质保，7×24 小时在线客服，售后无忧。</p>
+      </div>
+      <div class="feature-card animate">
+        <div class="feature-icon fi-4">🌍</div>
+        <h3>全球速达</h3>
+        <p>覆盖 30+ 国家和地区，DHL/FedEx 合作物流，最快 3 天到手。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA Banner ===== -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>准备好开启智能生活了吗？</h2>
+    <p>现在联系咨询，首单享专属折扣 + 免费定制刻字服务。</p>
+    <a href="#contact" class="btn">立即咨询</a>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-header animate">
+      <div class="section-tag">Contact Us</div>
+      <h2>联系我们</h2>
+      <p>有任何问题或合作意向？选择你方便的方式，我们随时响应。</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info animate">
+        <h3>在线咨询</h3>
+        <p>工作日 9:00 - 21:00 在线，节假日不定时回复。</p>
+        <div class="contact-methods">
+          <a href="#" class="contact-item" onclick="return false;">
+            <div class="contact-item-icon wechat">💬</div>
+            <div class="contact-item-text">
+              <strong>微信咨询</strong>
+              <span>微信号：NovaTech_Official（待替换）</span>
+            </div>
+          </a>
+          <a href="#" class="contact-item" onclick="return false;">
+            <div class="contact-item-icon whatsapp">📱</div>
+            <div class="contact-item-text">
+              <strong>WhatsApp</strong>
+              <span>+1 (555) 1234-5678（待替换）</span>
+            </div>
+          </a>
+          <a href="#" class="contact-item" onclick="return false;">
+            <div class="contact-item-icon email">✉️</div>
+            <div class="contact-item-text">
+              <strong>电子邮件</strong>
+              <span>hello@novatech.example.com（待替换）</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="qr-section animate">
+        <div class="qr-placeholder">📷</div>
+        <p>微信扫码添加</p>
+        <span>（此处替换为真实二维码图片）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>NovaTech</h3>
+        <p>智能科技品牌，专注于消费电子与智能家居领域。以创新驱动产品，以品质赢得信赖。</p>
+      </div>
+      <div class="footer-links">
+        <h4>快速链接</h4>
+        <ul>
+          <li><a href="#products">产品中心</a></li>
+          <li><a href="#features">核心优势</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>更多信息</h4>
+        <ul>
+          <li><a href="#" onclick="return false;">关于我们</a></li>
+          <li><a href="#" onclick="return false;">售后服务</a></li>
+          <li><a href="#" onclick="return false;">隐私政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NovaTech. All rights reserved. 这是一个示例页面，所有内容均可替换。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Scripts ===== -->
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Close menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+  });
+});
+
+// Scroll-triggered animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.animate').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
